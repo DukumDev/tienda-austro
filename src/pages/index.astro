@@ -1,13 +1,17 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { productos } from '../data/productos.js';
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+const destacados = productos.filter((p) => p.destacado);
 ---
-<Layout title="Tienda Austro">
-  <section class="max-w-7xl mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold mb-8">Catálogo</h1>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {productos.map((p) => <ProductCard {...p} />)}
+
+<Layout titulo="Inicio" descripcion="Tienda Austro - Artesanías del Austro ecuatoriano">
+  <section>
+    <h2>Productos destacados</h2>
+
+    <div class="grilla">
+      {destacados.map((producto) => <ProductCard {...producto} />)}
     </div>
   </section>
 </Layout>
