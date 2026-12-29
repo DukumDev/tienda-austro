@@ -5,38 +5,35 @@ import Migas from "../../components/Migas.astro";
 import { productos, slugify } from "../../data/productos.js";
 
 export function getStaticPaths() {
-  const artesanos = [...new Set(productos.map((p) => p.artesano))];
-  return artesanos.map((artesano) => ({
-    params: { slug: slugify(artesano) },
+  const categorias = [...new Set(productos.map((p) => p.categoria))];
+
+  return categorias.map((categoria) => ({
+    params: { slug: slugify(categoria) },
     props: {
-      artesano,
-      items: productos.filter((p) => p.artesano === artesano),
+      categoria,
+      items: productos.filter((p) => p.categoria === categoria),
     },
   }));
 }
 
-interface Props {
-  artesano: string;
-  items: typeof productos;
-}
-
-const { artesano, items } = Astro.props as Props;
-const todosArtesanos = [...new Set(productos.map((p) => p.artesano))];
+const { categoria, items } = Astro.props;
+const todasCategorias = [...new Set(productos.map((p) => p.categoria))];
 ---
 
-<Layout titulo={`${artesano} | Tienda Austro`} descripcion={`Piezas elaboradas por ${artesano}`}>
+<Layout titulo={`${categoria} | Tienda Austro`} descripcion={`Productos de ${categoria}`}>
   <Migas rutas={[
     { texto: "Inicio", href: "/" },
     { texto: "Productos", href: "/productos" },
-    { texto: artesano },
+    { texto: categoria },
   ]} />
 
-  <h1>{artesano}</h1>
-  <p class="contador">Mostrando {items.length} piezas</p>
+  <h1>{categoria}</h1>
+  <p class="contador">Mostrando {items.length} productos</p>
 
-  <nav class="categorias" aria-label="Artesanos">
-    {todosArtesanos.map((nombre) => (
-      <a href={`/artesano/${slugify(nombre)}`}>{nombre}</a>
+  <nav class="categorias" aria-label="Categorías">
+    <a href="/productos">Todas</a>
+    {todasCategorias.map((cat) => (
+      <a href={`/categoria/${slugify(cat)}`}>{cat}</a>
     ))}
   </nav>
 
