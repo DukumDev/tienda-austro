@@ -186,3 +186,284 @@
     margin: 0.15rem 0;
   }
 }
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.categorias a {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid #d6cec5;
+  background-color: #ffffff;
+  color: #2f261f;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.categorias a:hover {
+  background-color: #a3431e;
+  border-color: #a3431e;
+  color: #ffffff;
+}
+
+.migas {
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  color: #6b5e54;
+}
+
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.migas li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4rem;
+  color: #b5a99f;
+}
+
+.migas a {
+  color: #a3431e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+}
+
+.migas span[aria-current="page"] {
+  color: #2f261f;
+  font-weight: 600;
+}
+
+.pie {
+  margin-top: 4rem;
+  padding: 2.5rem 1.5rem 1.5rem;
+  background-color: #2f261f;
+  color: #f5efe9;
+}
+
+.pie-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+}
+
+.pie h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  color: #e6d8cc;
+}
+
+.pie ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pie a {
+  color: #f5efe9;
+  text-decoration: none;
+}
+
+.pie a:hover {
+  text-decoration: underline;
+}
+
+.pie-copy {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #c2b5a8;
+}
+
+.error-404 {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.error-404 h1 {
+  font-size: 4rem;
+  margin: 0;
+  color: #a3431e;
+}
+
+.detalle-producto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.detalle-imagen img {
+  width: 100%;
+  border-radius: 12px;
+  background-color: #f3ede6;
+}
+
+.detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.detalle-info .precio span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #6b5e54;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.btn-volver {
+  color: #a3431e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-volver:hover {
+  text-decoration: underline;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.categorias a {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid #d6cec5;
+  background-color: #ffffff;
+  color: #2f261f;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.categorias a:hover {
+  background-color: #a3431e;
+  border-color: #a3431e;
+  color: #ffffff;
+}
+
+.migas {
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  color: #6b5e54;
+}
+
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.migas li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4rem;
+  color: #b5a99f;
+}
+
+.migas a {
+  color: #a3431e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.detalle-producto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.detalle-imagen img {
+  width: 100%;
+  border-radius: 12px;
+  background-color: #f3ede6;
+}
+
+.detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.pie {
+  margin-top: 4rem;
+  padding: 2.5rem 1.5rem 1.5rem;
+  background-color: #2f261f;
+  color: #f5efe9;
+}
+
+.pie-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+}
+
+.pie ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pie a {
+  color: #f5efe9;
+  text-decoration: none;
+}
+
+.pie-copy {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #c2b5a8;
+}

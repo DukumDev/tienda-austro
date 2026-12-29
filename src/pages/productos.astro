@@ -2,12 +2,27 @@
 // productos.astro · Catálogo completo → ruta "/productos"
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { productos } from "../data/productos.js";
+import { productos, slugify } from "../data/productos.js";
+import Migas from "../components/Migas.astro";
+
+const categorias = [...new Set(productos.map((p) => p.categoria))];
 ---
 
 <Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
+  <Migas rutas={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Productos" },
+  ]} />
+
   <h1>Catálogo</h1>
   <p class="contador">Mostrando {productos.length} productos</p>
+
+  <nav class="categorias" aria-label="Categorías">
+    <a href="/productos">Todas</a>
+    {categorias.map((cat) => (
+      <a href={`/categoria/${slugify(cat)}`}>{cat}</a>
+    ))}
+  </nav>
 
   <div class="grilla">
     {productos.map((producto) => <ProductCard {...producto} />)}

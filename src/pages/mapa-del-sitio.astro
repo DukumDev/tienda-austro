@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { productos, slugify } from "../data/productos.js";
+
+const categorias = [...new Set(productos.map((p) => p.categoria))];
+const artesanos = [...new Set(productos.map((p) => p.artesano))];
+---
+
+<Layout titulo="Mapa del sitio" descripcion="Estructura completa de Tienda Austro">
+  <Migas rutas={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Mapa del sitio" },
+  ]} />
+
+  <h1>Mapa del sitio</h1>
+
+  <section class="mapa-bloque">
+    <h2>Páginas principales</h2>
+    <ul>
+      <li><a href="/">Inicio</a> (Nivel 1)</li>
+      <li><a href="/productos">Catálogo</a> (Nivel 2)</li>
+      <li><a href="/mapa-del-sitio">Mapa del sitio</a> (Nivel 2)</li>
+    </ul>
+  </section>
+
+  <section class="mapa-bloque">
+    <h2>Categorías</h2>
+    <ul>
+      {categorias.map((cat) => (
+        <li><a href={`/categoria/${slugify(cat)}`}>{cat}</a> (Nivel 3)</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mapa-bloque">
+    <h2>Artesanos</h2>
+    <ul>
+      {artesanos.map((art) => (
+        <li><a href={`/artesano/${slugify(art)}`}>{art}</a> (Nivel 3)</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mapa-bloque">
+    <h2>Productos</h2>
+    <ul>
+      {productos.map((p) => (
+        <li><a href={`/producto/${p.id}`}>{p.nombre}</a> (Nivel 4)</li>
+      ))}
+    </ul>
+  </section>
+</Layout>

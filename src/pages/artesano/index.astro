@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, slugify } from "../../data/productos.js";
+
+const artesanos = [...new Set(productos.map((p) => p.artesano).filter(Boolean))];
+---
+
+<Layout titulo="Artesanos | Tienda Austro" descripcion="Conoce a los artesanos de Tienda Austro">
+  <Migas rutas={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Artesanos" },
+  ]} />
+
+  <h1>Artesanos</h1>
+  <p class="contador">Mostrando {artesanos.length} talleres y artesanos</p>
+
+  <nav class="categorias" aria-label="Artesanos">
+    {artesanos.map((nombre) => (
+      <a href={`/artesano/${slugify(nombre)}`}>{nombre}</a>
+    ))}
+  </nav>
+</Layout>

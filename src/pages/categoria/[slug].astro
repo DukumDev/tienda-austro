@@ -1,0 +1,46 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, slugify } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  const artesanos = [...new Set(productos.map((p) => p.artesano))];
+  return artesanos.map((artesano) => ({
+    params: { slug: slugify(artesano) },
+    props: {
+      artesano,
+      items: productos.filter((p) => p.artesano === artesano),
+    },
+  }));
+}
+
+interface Props {
+  artesano: string;
+  items: typeof productos;
+}
+
+const { artesano, items } = Astro.props as Props;
+const todosArtesanos = [...new Set(productos.map((p) => p.artesano))];
+---
+
+<Layout titulo={`${artesano} | Tienda Austro`} descripcion={`Piezas elaboradas por ${artesano}`}>
+  <Migas rutas={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Productos", href: "/productos" },
+    { texto: artesano },
+  ]} />
+
+  <h1>{artesano}</h1>
+  <p class="contador">Mostrando {items.length} piezas</p>
+
+  <nav class="categorias" aria-label="Artesanos">
+    {todosArtesanos.map((nombre) => (
+      <a href={`/artesano/${slugify(nombre)}`}>{nombre}</a>
+    ))}
+  </nav>
+
+  <div class="grilla">
+    {items.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</Layout>

@@ -1,13 +1,15 @@
 ---
 // Header.astro · Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
+import { productos, slugify } from "../data/productos.js";
+
 const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const primerArtesano = `/artesano/${slugify(productos[0].artesano)}`;
 
 const enlaces = [
   { texto: "Inicio", href: "/" },
   { texto: "Productos", href: "/productos" },
+  { texto: "Artesanos", href: "/artesano" },
+  { texto: "Mapa del sitio", href: "/mapa-del-sitio" },
 ];
 ---
 
@@ -23,7 +25,10 @@ const enlaces = [
         {
           enlaces.map((enlace) => (
             <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
+              <a
+                href={enlace.href}
+                class={rutaActual === enlace.href || (enlace.texto === "Artesanos" && rutaActual.startsWith("/artesano/")) ? "activo" : ""}
+              >
                 {enlace.texto}
               </a>
             </li>

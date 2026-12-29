@@ -1,0 +1,29 @@
+---
+interface Ruta {
+  texto: string;
+  href?: string;
+}
+
+interface Props {
+  rutas?: Ruta[];
+}
+
+const { rutas = [] } = Astro.props;
+---
+
+<nav class="migas" aria-label="Migas de pan">
+  <ol>
+    {rutas.map((ruta, indice) => {
+      const esUltima = indice === rutas.length - 1;
+      return (
+        <li>
+          {esUltima || !ruta.href ? (
+            <span aria-current="page">{ruta.texto}</span>
+          ) : (
+            <a href={ruta.href}>{ruta.texto}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

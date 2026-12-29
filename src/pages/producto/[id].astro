@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, slugify } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { id: String(producto.id) },
+    props: { producto },
+  }));
+}
+
+const { producto } = Astro.props;
+const urlCategoria = `/categoria/${slugify(producto.categoria)}`;
+const urlArtesano = `/artesano/${slugify(producto.artesano)}`;
+---
+
+<Layout titulo={`${producto.nombre} | Tienda Austro`} descripcion={producto.descripcion}>
+  <Migas rutas={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Productos", href: "/productos" },
+    { texto: producto.categoria, href: urlCategoria },
+    { texto: producto.nombre },
+  ]} />
+
+  <section class="detalle-producto">
+    <div class="detalle-imagen">
+      <img src={producto.imagen} alt={producto.nombre} />
+    </div>
+
+    <div class="detalle-info">
+      <a href={urlCategoria} class="etiqueta">{producto.categoria}</a>
+      <h1>{producto.nombre}</h1>
+      <p>Artesano: <a href={urlArtesano}>{producto.artesano}</a></p>
+      <p class="precio">${producto.precio.toFixed(2)} <span>(IVA incluido)</span></p>
+      <p class="descripcion">{producto.descripcion}</p>
+
+      <div class="acciones">
+        <button class="boton" type="button">Agregar al carrito</button>
+        <a href="/productos" class="btn-volver">← Volver al catálogo</a>
+      </div>
+    </div>
+  </section>
+</Layout>

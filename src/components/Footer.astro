@@ -1,10 +1,34 @@
 ---
-// Footer.astro · Pie de página
-// Se puede usar JavaScript en el frontmatter: aquí calculamos el año.
-const anio = new Date().getFullYear();
+// src/components/Footer.astro
+import { productos, slugify } from "../data/productos.js";
+
+const categorias = [...new Set(productos.map((p) => p.categoria))];
 ---
 
 <footer class="pie">
-  <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-  <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  <div class="pie-contenido">
+    <div>
+      <strong>Tienda Austro</strong>
+      <p>Artesanías hechas a mano en el Austro ecuatoriano.</p>
+    </div>
+
+    <nav aria-label="Navegación del pie">
+      <h3>Tienda</h3>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/productos">Productos</a></li>
+        <li><a href="/mapa-del-sitio">Mapa del sitio</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Categorías del pie">
+      <h3>Categorías</h3>
+      <ul>
+        {categorias.map((cat) => (
+          <li><a href={`/categoria/${slugify(cat)}`}>{cat}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <p class="pie-copy">© 2026 Tienda Austro · Diseño Web</p>
 </footer>

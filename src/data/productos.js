@@ -12,6 +12,7 @@ export const productos = [
     id: 1,
     nombre: "Sombrero de paja toquilla",
     categoria: "Sombreros",
+    artesano: "Maestros de Sígsig",
     precio: 45.0,
     imagen: "/img/sombrero.svg",
     descripcion: "Tejido a mano en Sígsig. Fresco, liviano y enrollable.",
@@ -21,6 +22,7 @@ export const productos = [
     id: 2,
     nombre: "Jarrón de cerámica",
     categoria: "Cerámica",
+    artesano: "Taller Río Tomebamba",
     precio: 28.5,
     imagen: "/img/jarron.svg",
     descripcion: "Cerámica esmaltada con motivos cañaris, hecha en Cuenca.",
@@ -30,6 +32,7 @@ export const productos = [
     id: 3,
     nombre: "Aretes de filigrana",
     categoria: "Joyería",
+    artesano: "Taller Río Tomebamba",
     precio: 35.0,
     imagen: "/img/aretes.svg",
     descripcion: "Plata 950 trabajada hilo por hilo en Chordeleg.",
@@ -39,6 +42,7 @@ export const productos = [
     id: 4,
     nombre: "Macana de Gualaceo",
     categoria: "Textiles",
+    artesano: "Tejidos Gualaceo",
     precio: 60.0,
     imagen: "/img/poncho.svg",
     descripcion: "Chal tejido con la técnica ancestral del ikat.",
@@ -48,6 +52,7 @@ export const productos = [
     id: 5,
     nombre: "Taza de barro",
     categoria: "Cerámica",
+    artesano: "Taller Río Tomebamba",
     precio: 8.75,
     imagen: "/img/taza.svg",
     descripcion: "Ideal para el café de la mañana o un agua de pítimas.",
@@ -57,9 +62,48 @@ export const productos = [
     id: 6,
     nombre: "Bolso de paja",
     categoria: "Accesorios",
+    artesano: "Maestros de Sígsig",
     precio: 22.0,
     imagen: "/img/bolso.svg",
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
     destacado: false,
   },
+  {
+    id: 7,
+    nombre: "Canasta de mimbre trenzada",
+    categoria: "Accesorios",
+    artesano: "Taller Río Tomebamba",
+    precio: 24.0,
+    imagen: "/img/canasta.svg",
+    descripcion: "Trenzado artesanal resistente, ideal para mercado o decoración.",
+    destacado: false,
+  },
+  {
+    id: 8,
+    nombre: "Chompa de lana de oveja",
+    categoria: "Textiles",
+    artesano: "Tejidos Gualaceo",
+    precio: 52.0,
+    imagen: "/img/chompa.svg",
+    descripcion: "Tejida a mano en lana natural, abrigada para el frío del Austro.",
+    destacado: false,
+  },
 ];
+
+export function slugify(texto = "") {
+  return texto
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export const categorias = [
+  ...new Set(productos.map((p) => p.categoria)),
+].map((nombre) => ({
+  nombre,
+  slug: slugify(nombre),
+}));
